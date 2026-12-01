@@ -22,8 +22,8 @@
   ],
   "ai": {
     "enabled": true,
-    "base_url": "https://models.github.ai/inference",
-    "model": "openai/gpt-4.1-mini",
+    "base_url": "",
+    "model": "",
     "max_new_per_run": 40
   },
   "topics": [

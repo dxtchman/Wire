@@ -11,7 +11,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  models: read                # lets GITHUB_TOKEN call GitHub Models for AI summaries
 
 concurrency:
   group: pages
@@ -33,9 +32,8 @@ jobs:
       - name: Fetch feeds and build data.json
         env:
           PREV_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json
-          # Uses GitHub Models by default. To use another OpenAI-compatible API,
-          # add repo secrets AI_API_KEY / AI_BASE_URL / AI_MODEL.
-          AI_API_KEY: ${{ secrets.AI_API_KEY || secrets.GITHUB_TOKEN }}
+          # AI summaries turn on when these repo secrets are set (any OpenAI-compatible API).
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
         run: python scripts/build.py

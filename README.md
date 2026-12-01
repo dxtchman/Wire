@@ -41,12 +41,17 @@ If a feed breaks, it shows in red under **Sources** in the app and in the Action
 
 ## AI summaries
 
-By default this uses **GitHub Models** for free through the workflow's built-in token (`models: read`).
-Each run makes about 3 requests, which fits inside the free daily limit. If the AI is down or over its limit,
-the app keeps working and just shows the article teasers instead.
+Summaries are off until you connect an AI service, and the app works fine without them
+(it shows each article's teaser instead). Any OpenAI-compatible API works. Add these repo secrets
+under **Settings → Secrets and variables → Actions**:
 
-To use another OpenAI-compatible API, add these repo secrets (**Settings → Secrets and variables → Actions**):
-`AI_BASE_URL` (e.g. `https://api.openai.com/v1`), `AI_API_KEY`, and `AI_MODEL`.
+| Secret | Example |
+| --- | --- |
+| `AI_BASE_URL` | `https://api.openai.com/v1` |
+| `AI_API_KEY` | your key |
+| `AI_MODEL` | `gpt-4.1-mini` |
+
+Each run makes about 3 requests (≈36 a day). If the AI is down or over its limit, the app keeps working.
 
 **Your own local LLM (once the home server is built):** GitHub's cloud can't reach your house, so install a
 [self-hosted runner](https://docs.github.com/en/actions/hosting-your-own-runners) on the server,
