@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -292,14 +293,19 @@ def ai_call(cfg: dict, prompt: str) -> dict | None:
     hdr = {"Content-Type": "application/json"}
     if key:
         hdr["Authorization"] = f"Bearer {key}"
+    raw = b""
     try:
         raw = get(base.rstrip("/") + "/chat/completions", timeout=90, headers=hdr, data=body)
         text = json.loads(raw)["choices"][0]["message"]["content"]
         m = re.search(r"\{.*\}", text, re.S)
+        if not m:
+            log("AI reply had no JSON:", text[:200])
         return json.loads(m.group(0)) if m else None
+    except urllib.error.HTTPError as e:
+        log(f"AI call failed: HTTP {e.code} from {base} ({model}):", e.read()[:300].decode("utf-8", "replace"))
     except Exception as e:
-        log("AI call failed:", e)
-        return None
+        log(f"AI call failed ({base}, {model}): {e}; reply started with:", raw[:200].decode("utf-8", "replace"))
+    return None
 
 
 def summarize_items(cfg: dict, items: list[dict]):
@@ -383,6 +389,11 @@ def main():
         try:
             raws = parse_feed(get(f["url"]), f["name"])
             got = [c for r in raws if (c := clean_item(r, tid, f["name"], mutes, max_age))]
+            if raws and not got:
+                d = raws[0]
+                log(f"    {f['name']}: {len(raws)} entries, all filtered; first: {d['title'][:60]!r} date={d['date']} link={d['link'][:60]!r}")
+            elif not raws:
+                log(f"    {f['name']}: feed parsed but had no entries")
             return tid, f, got, None, time.time() - t0
         except Exception as e:
             return tid, f, [], str(e)[:160], time.time() - t0

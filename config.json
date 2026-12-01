@@ -1,11 +1,24 @@
 {
   "site_title": "Wire",
-  "location": { "name": "Des Moines", "lat": 41.5868, "lon": -93.625 },
+  "location": {
+    "name": "Des Moines",
+    "lat": 41.5868,
+    "lon": -93.625
+  },
   "max_age_days": 4,
   "max_per_topic": 90,
   "mute": [
-    "sponsored", "best deals", "deal alert", "coupon", "promo code", "% off",
-    "black friday", "cyber monday", "prime day", "giveaway", "affiliate"
+    "sponsored",
+    "best deals",
+    "deal alert",
+    "coupon",
+    "promo code",
+    "% off",
+    "black friday",
+    "cyber monday",
+    "prime day",
+    "giveaway",
+    "affiliate"
   ],
   "ai": {
     "enabled": true,
@@ -18,45 +31,108 @@
       "id": "tech",
       "name": "Tech & Linux",
       "feeds": [
-        { "name": "Phoronix", "url": "https://www.phoronix.com/rss.php" },
-        { "name": "LWN", "url": "https://lwn.net/headlines/rss" },
-        { "name": "Fedora Magazine", "url": "https://fedoramagazine.org/feed/" },
-        { "name": "Planet KDE", "url": "https://planet.kde.org/global/atom.xml" },
-        { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index" },
-        { "name": "9to5Google", "url": "https://9to5google.com/feed/" },
-        { "name": "Android Authority", "url": "https://www.androidauthority.com/feed/" },
-        { "name": "Hacker News", "url": "https://hnrss.org/frontpage?points=150" },
-        { "name": "Self-hosting", "url": "https://news.google.com/rss/search?q=Jellyfin+OR+%22Home+Assistant%22+OR+self-hosted+when:7d&hl=en-US&gl=US&ceid=US:en" }
+        {
+          "name": "Phoronix",
+          "url": "https://www.phoronix.com/rss.php"
+        },
+        {
+          "name": "LWN",
+          "url": "https://lwn.net/headlines/rss"
+        },
+        {
+          "name": "Fedora Magazine",
+          "url": "https://fedoramagazine.org/feed/"
+        },
+        {
+          "name": "Planet KDE",
+          "url": "https://planet.kde.org/global/atom.xml"
+        },
+        {
+          "name": "Ars Technica",
+          "url": "https://feeds.arstechnica.com/arstechnica/index"
+        },
+        {
+          "name": "9to5Google",
+          "url": "https://9to5google.com/feed/"
+        },
+        {
+          "name": "Android Authority",
+          "url": "https://www.androidauthority.com/feed/"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://hnrss.org/frontpage?points=150"
+        },
+        {
+          "name": "Self-hosting",
+          "url": "https://news.google.com/rss/search?q=Jellyfin+OR+%22Home+Assistant%22+OR+self-hosted+when:7d&hl=en-US&gl=US&ceid=US:en"
+        }
       ]
     },
     {
       "id": "gaming",
       "name": "Gaming",
       "feeds": [
-        { "name": "Hytale news", "url": "https://news.google.com/rss/search?q=Hytale+when:14d&hl=en-US&gl=US&ceid=US:en" },
-        { "name": "r/hytale", "url": "https://www.reddit.com/r/hytale/top/.rss?t=day" },
-        { "name": "GamingOnLinux", "url": "https://www.gamingonlinux.com/article_rss.php" },
-        { "name": "PC Gamer", "url": "https://www.pcgamer.com/rss/" },
-        { "name": "Rock Paper Shotgun", "url": "https://www.rockpapershotgun.com/feed" }
+        {
+          "name": "Hytale news",
+          "url": "https://news.google.com/rss/search?q=Hytale+when:14d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "Hypixel Studios",
+          "url": "https://news.google.com/rss/search?q=%22Hypixel+Studios%22+OR+%22Hytale%22+when:30d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "GamingOnLinux",
+          "url": "https://www.gamingonlinux.com/article_rss.php"
+        },
+        {
+          "name": "PC Gamer",
+          "url": "https://www.pcgamer.com/rss/"
+        },
+        {
+          "name": "Rock Paper Shotgun",
+          "url": "https://www.rockpapershotgun.com/feed"
+        }
       ]
     },
     {
       "id": "local",
       "name": "Des Moines",
       "feeds": [
-        { "name": "Des Moines news", "url": "https://news.google.com/rss/search?q=%22Des+Moines%22+when:3d&hl=en-US&gl=US&ceid=US:en" },
-        { "name": "Iowa news", "url": "https://news.google.com/rss/search?q=Iowa+when:2d&hl=en-US&gl=US&ceid=US:en" },
-        { "name": "Iowa Capital Dispatch", "url": "https://iowacapitaldispatch.com/feed/" }
+        {
+          "name": "Des Moines news",
+          "url": "https://news.google.com/rss/search?q=%22Des+Moines%22+when:3d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "Iowa news",
+          "url": "https://news.google.com/rss/search?q=Iowa+when:2d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "Iowa Capital Dispatch",
+          "url": "https://iowacapitaldispatch.com/feed/"
+        }
       ]
     },
     {
       "id": "music",
       "name": "Music & Festivals",
       "feeds": [
-        { "name": "EDM.com", "url": "https://news.google.com/rss/search?q=site:edm.com+when:7d&hl=en-US&gl=US&ceid=US:en" },
-        { "name": "Dancing Astronaut", "url": "https://dancingastronaut.com/feed/" },
-        { "name": "YourEDM", "url": "https://www.youredm.com/feed/" },
-        { "name": "Festival lineups", "url": "https://news.google.com/rss/search?q=festival+lineup+(EDM+OR+electronic+OR+rave)+when:7d&hl=en-US&gl=US&ceid=US:en" }
+        {
+          "name": "EDM.com",
+          "url": "https://news.google.com/rss/search?q=site:edm.com+when:7d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "Dancing Astronaut",
+          "url": "https://dancingastronaut.com/feed/"
+        },
+        {
+          "name": "YourEDM",
+          "url": "https://news.google.com/rss/search?q=site:youredm.com+when:7d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "name": "Festival lineups",
+          "url": "https://news.google.com/rss/search?q=festival+lineup+(EDM+OR+electronic+OR+rave)+when:7d&hl=en-US&gl=US&ceid=US:en"
+        }
       ]
     }
   ]
