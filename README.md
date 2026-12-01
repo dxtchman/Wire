@@ -16,9 +16,9 @@ No server, no account, no tracking.
    git remote add origin git@github.com:dxtchman/wire.git
    git push -u origin main
    ```
-3. In the repo, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab, pick **Update news**, and click **Run workflow** (the push in step 2 also starts a run).
-5. When it goes green, open `https://dxtchman.github.io/wire/` on your S25 Ultra.
+3. The push starts the **Update news** workflow, which publishes the site to the `gh-pages` branch.
+   GitHub turns Pages on automatically for that branch. (If not, set **Settings → Pages → Source** to `gh-pages`.)
+4. Open `https://dxtchman.github.io/Wire/` on your S25 Ultra.
    In Chrome, tap ⋮ → **Add to Home screen** → **Install** and it opens like a normal app, even offline.
 
 ## Personalizing
