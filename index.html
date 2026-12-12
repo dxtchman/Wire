@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<title>Wire</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1 class="brand">Wire</h1>
+    <p class="stamp" id="stamp">Loading…</p>
+    <button class="icon" id="btnSearch" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+    <button class="icon" id="btnRefresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+    </button>
+    <button class="icon" id="btnSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+  </div>
+  <div class="searchrow" id="searchRow" hidden>
+    <input id="q" type="search" placeholder="Search stories" autocomplete="off" enterkeyhint="search">
+  </div>
+  <nav class="tabs scroll" id="tabs" aria-label="Topics"></nav>
+</header>
+
+<main id="main">
+  <section id="weather" class="weather" hidden></section>
+  <section id="brief" class="brief" hidden></section>
+  <ol id="list" class="list" aria-live="polite"></ol>
+  <p id="empty" class="empty" hidden></p>
+</main>
+
+<div class="sheet" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
+  <div class="sheet-body">
+    <div class="sheet-bar">
+      <button class="icon" data-close aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <span class="grow"></span>
+      <button class="pill" id="rSave">Save</button>
+      <button class="pill" id="rCopy">Copy link</button>
+    </div>
+    <article class="reader">
+      <p class="meta" id="rMeta"></p>
+      <h2 id="rTitle"></h2>
+      <img id="rImg" alt="" referrerpolicy="no-referrer" hidden>
+      <div class="ai" id="rAi" hidden><span class="tag">AI summary</span><p></p></div>
+      <div id="rBody" class="body"></div>
+      <a id="rLink" class="source-btn" target="_blank" rel="noopener noreferrer">Open at source</a>
+      <div id="rAlso" class="also" hidden></div>
+      <div class="mute-row">
+        <button class="pill ghost" id="rMuteSrc">Hide this source</button>
+        <button class="pill ghost" id="rMuteWord">Mute a word…</button>
+      </div>
+      <form id="rMuteForm" class="inline-form" hidden>
+        <input id="rMuteInput" placeholder="Word or phrase to mute" autocomplete="off">
+        <button class="pill">Mute</button>
+      </form>
+    </article>
+  </div>
+</div>
+
+<div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <div class="sheet-body">
+    <div class="sheet-bar">
+      <button class="icon" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="sTitle" class="sheet-title">Your feed</h2>
+    </div>
+    <div class="settings">
+      <section>
+        <h3>Follow</h3>
+        <p class="hint">Stories mentioning these jump to the top of For you and get marked.</p>
+        <form class="inline-form" id="followForm"><input id="followInput" placeholder="e.g. Hytale, KDE Plasma, Excision" autocomplete="off"><button class="pill">Add</button></form>
+        <div class="chips" id="followChips"></div>
+      </section>
+      <section>
+        <h3>Mute</h3>
+        <p class="hint">Stories with these words in the headline or summary never show up.</p>
+        <form class="inline-form" id="muteForm"><input id="muteInput" placeholder="e.g. crypto, Black Friday" autocomplete="off"><button class="pill">Add</button></form>
+        <div class="chips" id="muteChips"></div>
+      </section>
+      <section>
+        <h3>Display</h3>
+        <label class="toggle"><input type="checkbox" id="optHideRead"><span>Hide stories I've read</span></label>
+        <label class="toggle"><input type="checkbox" id="optImages"><span>Show thumbnails</span></label>
+        <label class="toggle"><input type="checkbox" id="optAi"><span>Show AI summaries</span></label>
+        <div class="seg" role="group" aria-label="Text size">
+          <button data-size="0">A</button><button data-size="1">A</button><button data-size="2">A</button>
+        </div>
+      </section>
+      <section>
+        <h3>Sources</h3>
+        <p class="hint">Turn a source off to hide it. Red means it failed on the last update.</p>
+        <ul class="sources" id="sourceList"></ul>
+      </section>
+      <section>
+        <h3>Reading</h3>
+        <button class="pill ghost" id="clearRead">Mark everything unread</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
